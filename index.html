@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#1f2937;
+      --pink1:#ff7fb6;
+      --pink2:#ff3f86;
+      --navy1:#3f3e74;
+      --navy2:#1f1f45;
+      --card:#ffffffee;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding: 34px 14px;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color:var(--ink);
+
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 45%),
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,.40), transparent 48%),
+        radial-gradient(circle at 30% 75%, rgba(255,255,255,.45), transparent 55%),
+        linear-gradient(180deg, #ffd2e5 0%, #ffe6f0 55%, #fff0f6 100%);
+      overflow-x:hidden;
+    }
+
+    .dots{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background:
+        radial-gradient(circle at 12% 30%, rgba(255,140,190,.6) 0 10px, transparent 11px),
+        radial-gradient(circle at 85% 22%, rgba(255,140,190,.5) 0 12px, transparent 13px),
+        radial-gradient(circle at 18% 78%, rgba(255,140,190,.45) 0 14px, transparent 15px),
+        radial-gradient(circle at 92% 72%, rgba(255,140,190,.45) 0 10px, transparent 11px),
+        radial-gradient(circle at 55% 12%, rgba(255,140,190,.4) 0 9px, transparent 10px);
+      filter: blur(.2px);
+    }
+
+    .wrap{
+      width:min(880px, 94vw);
+      display:flex;
+      flex-direction:column;
+      gap: 22px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    /* ===== TOP CARD ===== */
+    .bigCard{
+      width:100%;
+      border-radius: 40px;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow:
+        0 28px 85px rgba(0,0,0,.14),
+        inset 0 1px 0 rgba(255,255,255,.85);
+      padding: 28px 24px 26px;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+      transition: opacity 480ms ease, transform 480ms ease;
+    }
+
+    .bigCard.fadeOut{
+      opacity:0;
+      transform: translateY(-10px) scale(.995);
+    }
+
+    .bigCard::before{
+      content:"";
+      position:absolute; inset:-30px;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(255, 160, 200, 0.25), transparent 52%),
+        radial-gradient(circle at 78% 22%, rgba(255, 160, 200, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(255, 200, 220, 0.16), transparent 60%);
+      pointer-events:none;
+    }
+
+    .capyArea{
+      height: 150px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom: 6px;
+      position:relative;
+      z-index:1;
+    }
+
+    .capyImg{
+      width: 170px;
+      height:auto;
+      user-select:none;
+      -webkit-user-drag:none;
+      filter: drop-shadow(0 14px 22px rgba(0,0,0,.10));
+      border-radius: 12px;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bob{
+      0%,100%{ transform: translateY(8px); }
+      50%{ transform: translateY(2px); }
+    }
+
+    .question{
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      text-align:center;
+      margin: 8px 0 18px;
+      position:relative;
+      z-index:1;
+      letter-spacing: .2px;
+    }
+
+    .btnRow{
+      display:flex;
+      justify-content:center;
+      gap: 18px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .pill{
+      border:0;
+      border-radius: 999px;
+      padding: 16px 36px;
+      min-width: 230px;
+      cursor:pointer;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing:.2px;
+      color:#fff;
+      box-shadow:
+        0 18px 30px rgba(0,0,0,.16),
+        inset 0 3px 0 rgba(255,255,255,.55),
+        inset 0 -4px 0 rgba(0,0,0,.10);
+      transition: transform .08s ease, filter .2s ease, opacity .2s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pill:active{ transform: translateY(2px) scale(.99); }
+
+    .pill.yes{
+      background: linear-gradient(180deg, var(--pink1) 0%, var(--pink2) 100%);
+    }
+    .pill.no{
+      background: linear-gradient(180deg, var(--navy1) 0%, var(--navy2) 100%);
+    }
+
+    .msg{
+      width:100%;
+      text-align:center;
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(31,41,55,.85);
+      min-height: 28px;
+      transition: opacity 420ms ease;
+    }
+    .msg.fadeOut{ opacity:0; }
+
+    /* ===== RSVP CARD ===== */
+    .rsvpCard{
+      width:100%;
+      border-radius: 30px;
+      background: rgba(255,255,255,.90);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 26px 75px rgba(0,0,0,.14);
+      padding: 18px 22px 20px;
+      position:relative;
+      overflow:hidden;
+
+      display:none;
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity 520ms ease, transform 520ms ease;
+    }
+    .rsvpCard.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .rsvpTitle{
+      font-family:"Baloo 2","Nunito",system-ui,sans-serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      text-align:center;
+      margin: 6px 0 14px;
+    }
+
+    .field{ margin: 12px 6px 0; }
+    .label{
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(31,41,55,.70);
+      margin: 0 0 8px;
+    }
+
+    select{
+      width:100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.14);
+      background:#fff;
+      font-family:"Nunito",system-ui,sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      outline:none;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.75);
+    }
+
+    .rsvpBtns{
+      display:flex;
+      justify-content:center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+
+    .smallBtn{
+      border:0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      min-width: 220px;
+      cursor:pointer;
+      font-family:"Nunito",system-ui,sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing:.2px;
+      box-shadow:
+        0 16px 26px rgba(0,0,0,.14),
+        inset 0 3px 0 rgba(255,255,255,.55),
+        inset 0 -4px 0 rgba(0,0,0,.10);
+      transition: transform .08s ease;
+      user-select:none;
+      color:#fff;
+      background: linear-gradient(180deg, var(--navy1) 0%, var(--navy2) 100%);
+    }
+    .smallBtn:active{ transform: translateY(2px) scale(.99); }
+
+    /* ===== HEART RAIN ===== */
+    .heartRain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+    .heartRain.on { opacity: 1; }
+    .heartRain.fading { opacity: 0; }
+
+    .h {
+      position: absolute;
+      top: -120px;
+      width: var(--s);
+      height: var(--s);
+      background: var(--c);
+      transform: rotate(45deg);
+      opacity: 0.95;
+      border-radius: 6px;
+      filter: drop-shadow(0 16px 26px rgba(255, 59, 127, 0.20));
+      animation:
+        fall var(--dur) linear var(--delay) forwards,
+        drift var(--dur) ease-in-out var(--delay) forwards;
+      will-change: transform;
+    }
+    .h::before,
+    .h::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--c);
+      border-radius: 50%;
+    }
+    .h::before { top: -50%; left: 0; }
+    .h::after  { top: 0; left: -50%; }
+
+    @keyframes fall {
+      0%   { transform: translateY(-140px) rotate(45deg); }
+      100% { transform: translateY(125vh) rotate(45deg); }
+    }
+    @keyframes drift {
+      0%   { margin-left: 0; }
+      50%  { margin-left: var(--dx); }
+      100% { margin-left: calc(var(--dx) * -1); }
+    }
+
+    /* ===== LOADING OVERLAY (NO CAPYBARA) ===== */
+    .loadingOverlay{
+      position:fixed;
+      inset:0;
+      z-index: 10000;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(255, 230, 240, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: overlayIn 260ms ease;
+    }
+
+    @keyframes overlayIn{
+      from{ opacity:0; }
+      to{ opacity:1; }
+    }
+
+    .loadingCard{
+      width:min(560px, 92vw);
+      border-radius: 28px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 28px 85px rgba(0,0,0,.14);
+      padding: 22px 18px 20px;
+      text-align:center;
+    }
+
+    .loadingTitle{
+      font-family:"Baloo 2","Nunito",system-ui,sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      margin: 4px 0 14px;
+    }
+
+    .bar{
+      position:relative;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(31,41,55,.10);
+      overflow:hidden;
+      margin: 6px auto 6px;
+      width: min(440px, 88%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.65);
+    }
+
+    .barFill{
+      height:100%;
+      width:0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--pink1) 0%, var(--pink2) 100%);
+      transition: width 60ms linear;
+    }
+
+    .loadingNote{
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(31,41,55,.70);
+      margin-top: 10px;
+    }
+
+    /* ===== FINAL SCREEN ===== */
+    .finalScreen{
+      display:none;
+      width:100%;
+      border-radius: 40px;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow:
+        0 28px 85px rgba(0,0,0,.14),
+        inset 0 1px 0 rgba(255,255,255,.85);
+      padding: 30px 22px 28px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 520ms ease, transform 520ms ease;
+    }
+
+    .finalScreen.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .finalScreen::before{
+      content:"";
+      position:absolute; inset:-30px;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(255, 160, 200, 0.25), transparent 52%),
+        radial-gradient(circle at 78% 22%, rgba(255, 160, 200, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(255, 200, 220, 0.16), transparent 60%);
+      pointer-events:none;
+    }
+
+    .finalInner{ position:relative; z-index:1; }
+
+    .twoCapy{
+      width: min(560px, 92%);
+      height:auto;
+      border-radius: 18px;
+      user-select:none;
+      -webkit-user-drag:none;
+      filter: drop-shadow(0 16px 26px rgba(0,0,0,.10));
+      margin: 6px auto 18px;
+      display:block;
+    }
+
+    .finalText{
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      font-size: clamp(22px, 3.2vw, 34px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dots"></div>
+  <div class="heartRain" id="heartRain"></div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loadingOverlay" id="loadingOverlay" aria-hidden="true">
+    <div class="loadingCard">
+      <div class="loadingTitle">Preparing something cute…</div>
+      <div class="bar" aria-label="Loading">
+        <div class="barFill" id="barFill"></div>
+      </div>
+      <div class="loadingNote">almost there 💗</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- PAGE 1 -->
+    <div class="bigCard" id="page1">
+      <div class="capyArea">
+        <img class="capyImg" src="./capybara-rose.gif" alt="Capybara" />
+      </div>
+
+      <div class="question">Will you be my Valentine?</div>
+
+      <div class="btnRow">
+        <button class="pill yes" id="yesBtn" type="button">Yes 💗</button>
+        <button class="pill no" id="noBtn" type="button">No 😥</button>
+      </div>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <!-- RSVP -->
+    <div class="rsvpCard" id="rsvp">
+      <div class="rsvpTitle">YAY 💞💞 RSVP time!</div>
+
+      <div class="field">
+        <div class="label">Pick a date</div>
+        <select id="date">
+          <option value=""></option>
+          <option>February 13 (Friday)</option>
+          <option>February 14 (Saturday)</option>
+          <option>February 15 (Sunday)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label">Pick a time</div>
+        <select id="time">
+          <option value=""></option>
+          <option>3:00 PM</option>
+          <option>3:30 PM</option>
+          <option>4:00 PM</option>
+          <option>4:30 PM</option>
+          <option>5:00 PM</option>
+          <option>5:30 PM</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label">Outfit combo</div>
+        <select id="outfit">
+          <option value=""></option>
+          <option>White Top, Bottom Denim</option>
+          <option>Red Top, Bottom Denim</option>
+          <option>Blue Top, Bottom Denim</option>
+          <option>Black Top, Bottom Denim</option>
+          <option>Cream / Beige Top, Bottom Denim</option>
+          <option>Pink Top, Bottom Denim</option>
+          <option>Gray Top, Bottom Denim</option>
+          <option>Green Top (Olive / Sage), Bottom Denim</option>
+          <option>Brown / Tan Top, Bottom Denim</option>
+        </select>
+      </div>
+
+      <div class="rsvpBtns">
+        <button class="smallBtn" id="confirmBtn" type="button">Confirm ✅</button>
+      </div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="finalScreen" id="finalScreen">
+      <div class="finalInner">
+        <img class="twoCapy" src="./two-capybaras.jpg" alt="Two capybaras" />
+        <div class="finalText">
+          Dreaming about our date,<br>
+          I can't wait to see you
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MY_EMAIL = "jancarlosfernandez7@gmail.com";
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const msg    = document.getElementById("msg");
+    const rsvp   = document.getElementById("rsvp");
+    const heartRain = document.getElementById("heartRain");
+
+    const dateSel   = document.getElementById("date");
+    const timeSel   = document.getElementById("time");
+    const outfitSel = document.getElementById("outfit");
+
+    const page1 = document.getElementById("page1");
+    const finalScreen = document.getElementById("finalScreen");
+
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const barFill = document.getElementById("barFill");
+
+    const noLines = [
+      "No 😥",
+      "I'm going to ask you again",
+      "Nooooo",
+      "Are you sure?",
+      "Are you REALLY sure??",
+      "Okay but like… think about it",
+      "This button is fighting for its life",
+      "You’re still clicking No??",
+      "Alright this is getting awkward",
+      "Fine. I tried."
+    ];
+
+    let noClickCount = 0;
+    let yesMode = false;
+    let running = false;
+
+    function adjustBtnFontForText(btn, text){
+      const len = text.length;
+      if (len > 42) {
+        btn.style.fontSize = "14px";
+        btn.style.padding = "14px 22px";
+      } else if (len > 28) {
+        btn.style.fontSize = "16px";
+        btn.style.padding = "15px 26px";
+      } else {
+        btn.style.fontSize = "";
+        btn.style.padding = "";
+      }
+    }
+
+    function setBothToYesMode(){
+      yesMode = true;
+
+      noBtn.textContent = "Yes 💗";
+      adjustBtnFontForText(noBtn, "Yes 💗");
+
+      noBtn.classList.remove("no");
+      noBtn.classList.add("yes");
+
+      noBtn.style.background = getComputedStyle(yesBtn).background;
+      noBtn.style.color = "#fff";
+    }
+
+    function showRSVP(){
+      if (rsvp.style.display !== "block") {
+        rsvp.style.display = "block";
+        requestAnimationFrame(() => rsvp.classList.add("show"));
+        rsvp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function startHeartRainThenRSVP(){
+      const COLORS = ["#ff2d74", "#ff3b7f", "#ff4d88", "#ff6b9b"];
+      const COUNT = 200;
+
+      const MIN_DUR = 6500;
+      const MAX_DUR = 9800;
+      const MAX_DELAY = 1800;
+
+      const MIN_SIZE = 20;
+      const MAX_SIZE = 44;
+
+      let longest = 0;
+
+      heartRain.innerHTML = "";
+      heartRain.classList.remove("fading");
+      heartRain.classList.add("on");
+
+      for (let i = 0; i < COUNT; i++) {
+        const h = document.createElement("div");
+        h.className = "h";
+
+        const size  = MIN_SIZE + Math.random() * (MAX_SIZE - MIN_SIZE);
+        const dur   = MIN_DUR  + Math.random() * (MAX_DUR - MIN_DUR);
+        const delay = Math.random() * MAX_DELAY;
+        const left  = Math.random() * 100;
+        const drift = (Math.random() * 90 - 45) + "px";
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+        h.style.left = left + "vw";
+        h.style.setProperty("--s", size + "px");
+        h.style.setProperty("--dur", dur + "ms");
+        h.style.setProperty("--delay", delay + "ms");
+        h.style.setProperty("--dx", drift);
+        h.style.setProperty("--c", color);
+
+        heartRain.appendChild(h);
+
+        const endTime = dur + delay;
+        if (endTime > longest) longest = endTime;
+      }
+
+      setTimeout(() => {
+        heartRain.classList.add("fading");
+        showRSVP();
+
+        setTimeout(() => {
+          heartRain.classList.remove("on");
+          heartRain.classList.remove("fading");
+          heartRain.innerHTML = "";
+          running = false;
+        }, 520);
+      }, longest + 150);
+    }
+
+    function handleYes(){
+      if (running) return;
+      running = true;
+
+      msg.innerHTML = "<strong>YESSSSSSS</strong>";
+      startHeartRainThenRSVP();
+
+      yesBtn.style.opacity = "0.92";
+      noBtn.style.opacity = "0.92";
+    }
+
+    function showLoadingThenFinal(){
+      page1.classList.add("fadeOut");
+      msg.classList.add("fadeOut");
+      rsvp.classList.remove("show");
+
+      loadingOverlay.style.display = "flex";
+      loadingOverlay.setAttribute("aria-hidden", "false");
+
+      // 2.5 seconds
+      const durationMs = 2500;
+      const stepMs = 20;
+      const steps = Math.floor(durationMs / stepMs);
+      const inc = 100 / steps;
+
+      let p = 0;
+      barFill.style.width = "0%";
+
+      let i = 0;
+      const timer = setInterval(() => {
+        i++;
+        p = Math.min(100, p + inc);
+        barFill.style.width = p + "%";
+
+        if (i >= steps || p >= 100){
+          clearInterval(timer);
+
+          setTimeout(() => {
+            loadingOverlay.style.display = "none";
+            loadingOverlay.setAttribute("aria-hidden", "true");
+
+            // Switch to final screen
+            page1.style.display = "none";
+            rsvp.style.display = "none";
+            msg.style.display = "none";
+
+            finalScreen.style.display = "block";
+            requestAnimationFrame(() => finalScreen.classList.add("show"));
+            finalScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 120);
+        }
+      }, stepMs);
+    }
+
+    // NO BUTTON
+    noBtn.addEventListener("click", () => {
+      if (yesMode) {
+        handleYes(); // once it becomes yes-mode, either button triggers YES
+        return;
+      }
+
+      const idx = Math.min(noClickCount, noLines.length - 1);
+      const next = noLines[idx];
+
+      noBtn.textContent = next;
+      adjustBtnFontForText(noBtn, next);
+
+      noClickCount++;
+
+      if (noClickCount >= noLines.length) {
+        setTimeout(setBothToYesMode, 220);
+      }
+    });
+
+    // YES BUTTON
+    yesBtn.addEventListener("click", handleYes);
+
+    // CONFIRM => email draft + loading to final
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      const dateLabel = dateSel.value;
+      const timeLabel = timeSel.value;
+      const outfit = outfitSel.value;
+
+      if (!dateLabel || !timeLabel || !outfit) {
+        msg.innerHTML = "<strong>Almost done</strong><br>Please choose a date, time, and outfit combo.";
+        return;
+      }
+
+      const subject = encodeURIComponent("Valentine RSVP confirmed 💗");
+      const body = encodeURIComponent(
+        `She confirmed the RSVP!\n\nDate: ${dateLabel}\nTime: ${timeLabel}\nOutfit: ${outfit}\n`
+      );
+      window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+
+      setTimeout(showLoadingThenFinal, 250);
+    });
+  </script>
+</body>
+</html>
